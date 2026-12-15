@@ -1,5 +1,7 @@
 # ChessHost
 
+[![Downloads](https://img.shields.io/github/downloads/Natrium11-sudo/ChessHost/total?label=Downloads)](https://github.com/Natrium11-sudo/ChessHost/releases)
+
 **A native Android chess app — play, watch and analyse.** Kotlin and Jetpack
 Compose with Stockfish, Fairy-Stockfish, Ethereal and Monolith on board, the
 neural Maia 3 as a human-like opponent, and any OpenAI-compatible chat model as
