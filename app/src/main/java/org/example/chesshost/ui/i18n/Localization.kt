@@ -382,8 +382,8 @@ object Translations {
             "Choose at least two. Every engine plays every other engine with both colours.",
         "Ohne das spielen zwei Engines mit fester Bedenkzeit immer dieselbe Partie. Mit 27 Eröffnungen wird jede Partie von einer anderen Stellung gestartet." to
             "Without it, two engines with a fixed thinking time always play the same game. With 27 openings, every game starts from a different position.",
-        "Schach960 startet jede Partie von einer anderen Grundstellung mit Rochade über die tatsächlichen Turmfelder. Maia spielt nur Standard-Schach und fehlt deshalb dort." to
-            "Chess960 starts every game from a different initial position with castling over the actual rook squares. Maia only plays standard chess and is therefore missing there.",
+        "Schach960 startet jede Partie von einer anderen Grundstellung mit Rochade über die tatsächlichen Turmfelder. Maia spielt nur Standard-Schach und ist deshalb dort ausgegraut." to
+            "Chess960 starts every game from a different initial position with castling over the actual rook squares. Maia only plays standard chess and is therefore greyed out there.",
         "Bullet, Blitz, Schnellschach oder klassisch: Die Uhr gilt für alle Partien. Läuft sie ab, verliert die Engine. „Ohne Uhr“ ist Fernschach – es wird nie auf Zeit verloren." to
             "Bullet, blitz, rapid or classical: the clock applies to every game. If it runs out, the engine loses. “No clock” is correspondence – you never lose on time.",
         "Obergrenze für das Rechnen je Zug. Mit Uhr denkt eine Engine höchstens ein Dreißigstel ihrer Restzeit; die Denkzeit wird von ihrer Uhr abgezogen." to

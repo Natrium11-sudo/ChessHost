@@ -93,7 +93,7 @@ fun TournamentSetupScreen(
                     Text(
                         text = "Schach960 startet jede Partie von einer anderen Grundstellung mit " +
                             "Rochade über die tatsächlichen Turmfelder. Maia spielt nur Standard-Schach " +
-                            "und fehlt deshalb dort.",
+                            "und ist deshalb dort ausgegraut.",
                         style = MaterialTheme.typography.bodySmall,
                         color = MaterialTheme.colorScheme.onSurfaceVariant,
                         modifier = Modifier.padding(top = 2.dp, bottom = 10.dp),
@@ -128,6 +128,7 @@ fun TournamentSetupScreen(
                                 FilterChip(
                                     selected = pack.id in state.selected,
                                     onClick = { viewModel.toggleEngine(pack.id) },
+                                    enabled = pack.supportsVariant(state.variant),
                                     label = { Text(engineTitle(pack.name, pack.version)) },
                                 )
                             }

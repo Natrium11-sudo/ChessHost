@@ -208,6 +208,8 @@ fun EngineDropdown(
     onSelected: (String) -> Unit,
     modifier: Modifier = Modifier,
     enabled: Boolean = true,
+    /** Ob eine Engine in dieser Stellung wählbar ist; sonst erscheint sie ausgegraut. */
+    isEnabled: (EnginePack) -> Boolean = { true },
 ) {
     var expanded by remember { mutableStateOf(false) }
     val selected = engines.firstOrNull { it.id == selectedId } ?: engines.firstOrNull()
@@ -230,19 +232,28 @@ fun EngineDropdown(
         }
         DropdownMenu(expanded = expanded, onDismissRequest = { expanded = false }) {
             engines.forEach { engine ->
+                val selectable = isEnabled(engine)
+                val dim = 0.38f
                 DropdownMenuItem(
                     text = {
                         Column {
-                            Text(engine.title)
+                            Text(
+                                text = engine.title,
+                                color = if (selectable) Color.Unspecified
+                                else MaterialTheme.colorScheme.onSurface.copy(alpha = dim),
+                            )
                             if (engine.tags.isNotEmpty()) {
                                 Text(
                                     text = engine.tags.joinToString(" · "),
                                     style = MaterialTheme.typography.labelSmall,
-                                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                                    color = MaterialTheme.colorScheme.onSurfaceVariant.copy(
+                                        alpha = if (selectable) 1f else dim,
+                                    ),
                                 )
                             }
                         }
                     },
+                    enabled = selectable,
                     onClick = {
                         expanded = false
                         onSelected(engine.id)

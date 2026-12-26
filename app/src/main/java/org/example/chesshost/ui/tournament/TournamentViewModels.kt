@@ -94,6 +94,8 @@ class TournamentSetupViewModel(app: Application) : AndroidViewModel(app) {
     fun setName(value: String) = _state.update { it.copy(name = value) }
 
     fun toggleEngine(packId: String) = _state.update { current ->
+        val pack = current.available.firstOrNull { it.id == packId }
+        if (pack != null && !pack.supportsVariant(current.variant)) return@update current
         val nextSelected = when {
             packId in current.selected -> current.selected - packId
             else -> current.selected + packId
@@ -120,7 +122,7 @@ class TournamentSetupViewModel(app: Application) : AndroidViewModel(app) {
             val supported = engineManager.engines().filter { it.supportsVariant(variantId) }
             current.copy(
                 variant = variantId,
-                available = supported,
+                available = engineManager.engines(),
                 selected = current.selected.filter { id -> supported.any { it.id == id } },
                 error = null,
             )

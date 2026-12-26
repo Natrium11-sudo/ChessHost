@@ -172,6 +172,26 @@ class PlayViewModel(app: Application) : AndroidViewModel(app) {
             return
         }
         rules = nextRules
+        // Kann die gewählte Engine das Regelwerk nicht (etwa Maia bei
+        // Schach960), rückt eine passende Engine nach – wie im Engine-Duell.
+        val chosen = engineManager.pack(_ui.value.engineId) ?: engineManager.defaultEngine()
+        if (chosen != null && !chosen.supportsVariant(nextRules.id)) {
+            val fallback = engineManager.engines().firstOrNull { it.supportsVariant(nextRules.id) }
+            if (fallback != null) {
+                settingsRepository.setPlayEngineId(fallback.id)
+                val previous = engine
+                engine = null
+                if (previous != null) {
+                    viewModelScope.launch {
+                        previous.stopSearch()
+                        engineManager.release(previous)
+                    }
+                }
+                _ui.update {
+                    it.copy(engineId = fallback.id, engineName = engineManager.labelOf(fallback.id))
+                }
+            }
+        }
         startFen = board.fen()
         game = ChessGame(startFen, rules)
         savedGame = false
@@ -328,6 +348,7 @@ class PlayViewModel(app: Application) : AndroidViewModel(app) {
     }
 
     fun setEngine(packId: String) {
+        if (engineManager.pack(packId)?.supportsVariant(_ui.value.variantId) == false) return
         settingsRepository.setPlayEngineId(packId)
         engineJob?.cancel()
         val previous = engine

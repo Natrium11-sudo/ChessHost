@@ -417,6 +417,7 @@ private fun EngineCard(
                 selectedId = state.engineId,
                 onSelected = onEngine,
                 enabled = editable,
+                isEnabled = { it.supportsVariant(state.variantId) },
             )
         }
         Row(verticalAlignment = Alignment.CenterVertically, modifier = Modifier.padding(top = 4.dp)) {

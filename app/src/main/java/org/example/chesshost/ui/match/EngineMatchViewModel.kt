@@ -131,7 +131,7 @@ class EngineMatchViewModel(app: Application) : AndroidViewModel(app) {
         startFen = board?.fen()?.takeIf { it != Board.initial(next).fen() }
 
         // Engines, die das Regelwerk nicht können (etwa Maia bei Schach960),
-        // werden gleich durch eine passende ersetzt.
+        // sind in der Auswahl ausgegraut; eine aktuell gewählte wird ersetzt.
         val supported = engineManager.engines().filter { it.supportsVariant(next.id) }
         _ui.update { current ->
             val whiteId = current.whiteEngineId?.takeIf { id -> supported.any { it.id == id } }
@@ -168,12 +168,14 @@ class EngineMatchViewModel(app: Application) : AndroidViewModel(app) {
     }
 
     fun setWhiteEngine(packId: String) {
+        if (engineManager.pack(packId)?.supportsVariant(_ui.value.variantId) == false) return
         settingsRepository.setWhiteEngineId(packId)
         releaseEngine(Color.WHITE)
         _ui.update { it.copy(whiteEngineId = packId, whiteEngine = engineManager.labelOf(packId)) }
     }
 
     fun setBlackEngine(packId: String) {
+        if (engineManager.pack(packId)?.supportsVariant(_ui.value.variantId) == false) return
         settingsRepository.setBlackEngineId(packId)
         releaseEngine(Color.BLACK)
         _ui.update { it.copy(blackEngineId = packId, blackEngine = engineManager.labelOf(packId)) }

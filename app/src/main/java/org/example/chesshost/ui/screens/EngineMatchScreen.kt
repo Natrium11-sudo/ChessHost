@@ -117,8 +117,9 @@ fun EngineMatchScreen(
             } else {
                 EngineSetupCard(
                     state = state,
-                    engines = supported,
+                    engines = engines,
                     editable = !state.running && state.end == null,
+                    isEnabled = { it.supportsVariant(state.variantId) },
                     onWhiteEngine = viewModel::setWhiteEngine,
                     onBlackEngine = viewModel::setBlackEngine,
                     onWhiteDifficulty = viewModel::setWhiteDifficulty,
@@ -273,6 +274,7 @@ private fun EngineSetupCard(
     state: EngineMatchUiState,
     engines: List<org.example.chesshost.engine.packs.EnginePack>,
     editable: Boolean,
+    isEnabled: (org.example.chesshost.engine.packs.EnginePack) -> Boolean,
     onWhiteEngine: (String) -> Unit,
     onBlackEngine: (String) -> Unit,
     onWhiteDifficulty: (Difficulty) -> Unit,
@@ -290,6 +292,7 @@ private fun EngineSetupCard(
                 clocked = state.timeControl.clocked,
                 active = state.running && state.sideToMove == ChessColor.WHITE,
                 editable = editable,
+                isEnabled = isEnabled,
                 onEngine = onWhiteEngine,
                 onDifficulty = onWhiteDifficulty,
                 modifier = Modifier.weight(1f),
@@ -304,6 +307,7 @@ private fun EngineSetupCard(
                 clocked = state.timeControl.clocked,
                 active = state.running && state.sideToMove == ChessColor.BLACK,
                 editable = editable,
+                isEnabled = isEnabled,
                 onEngine = onBlackEngine,
                 onDifficulty = onBlackDifficulty,
                 modifier = Modifier.weight(1f),
@@ -323,6 +327,7 @@ private fun EngineColumn(
     clocked: Boolean,
     active: Boolean,
     editable: Boolean,
+    isEnabled: (org.example.chesshost.engine.packs.EnginePack) -> Boolean,
     onEngine: (String) -> Unit,
     onDifficulty: (Difficulty) -> Unit,
     modifier: Modifier = Modifier,
@@ -342,6 +347,7 @@ private fun EngineColumn(
             selectedId = engineId,
             onSelected = onEngine,
             enabled = editable,
+            isEnabled = isEnabled,
         )
         Text(
             text = name.ifBlank { "Engine" },
