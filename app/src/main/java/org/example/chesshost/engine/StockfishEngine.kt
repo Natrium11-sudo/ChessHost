@@ -38,6 +38,7 @@ class StockfishEngine(
 
     private var currentSkill: Int = -1
     private var currentVariant: String? = null
+    private var variantOptions: VariantOptions = VariantOptions()
 
     override suspend fun start(): Boolean = withContext(Dispatchers.IO) {
         if (process?.isAlive == true) return@withContext true
@@ -66,11 +67,22 @@ class StockfishEngine(
             }
 
             send("uci")
-            if (awaitLine({ it == "uciok" }, 25_000) == null) {
+            // Die Antwort nennt die angebotenen Optionen (u. a. UCI_Variant bei
+            // Fairy-Stockfish). Sie wird gesammelt, bevor die Startoptionen
+            // gesetzt werden.
+            val optionLines = mutableListOf<String>()
+            val uciOk = awaitLine({ line ->
+                optionLines += line
+                line == "uciok"
+            }, 25_000) != null
+            if (!uciOk) {
                 Log.w(TAG, "uciok nicht erhalten (alive=${p.isAlive})")
                 closeProcess()
                 return@withContext false
             }
+            variantOptions = parseVariantOptions(optionLines)
+            currentSkill = -1
+            currentVariant = null
             send("setoption name Threads value ${uci.threads}")
             if (uci.hashMb > 0) send("setoption name Hash value ${uci.hashMb}")
             send("setoption name Ponder value false")
@@ -107,12 +119,7 @@ class StockfishEngine(
         // schicken. Die FEN kommt in Shredder-Schreibweise, die Stockfish so
         // versteht; ein Umschalten mitten in der Partie ist nicht nötig, weil
         // eine Instanz immer nur eine Variante spielt.
-        if (currentVariant != config.variant) {
-            send("setoption name UCI_Chess960 value ${config.variant == "chess960"}")
-            send("isready")
-            awaitLine({ it == "readyok" }, 10_000)
-            currentVariant = config.variant
-        }
+        if (currentVariant != config.variant) applyVariant(config.variant)
 
         drain()
         val position = buildString {
@@ -143,12 +150,7 @@ class StockfishEngine(
             send("setoption name Skill Level value ${config.skillLevel}")
             currentSkill = config.skillLevel
         }
-        if (currentVariant != config.variant) {
-            send("setoption name UCI_Chess960 value ${config.variant == "chess960"}")
-            send("isready")
-            awaitLine({ it == "readyok" }, 10_000)
-            currentVariant = config.variant
-        }
+        if (currentVariant != config.variant) applyVariant(config.variant)
 
         drain()
         val position = buildString {
@@ -212,6 +214,23 @@ class StockfishEngine(
         )
     }
 
+    /**
+     * Schaltet die Engine auf das Regelwerk um. Welche Option sie dafür will,
+     * steht in ihrer `uci`-Antwort: Stockfish kennt `UCI_Chess960`,
+     * Fairy-Stockfish zusätzlich `UCI_Variant` mit eigenen Werten.
+     */
+    private suspend fun applyVariant(variant: String) {
+        val commands = variantCommands(variantOptions, variant)
+        if (commands.isEmpty()) {
+            currentVariant = variant
+            return
+        }
+        commands.forEach(::send)
+        send("isready")
+        awaitLine({ it == "readyok" }, 10_000)
+        currentVariant = variant
+    }
+
     override suspend fun stopSearch() = withContext(Dispatchers.IO) {
         if (process?.isAlive != true) return@withContext
         send("stop")
@@ -273,4 +292,72 @@ class StockfishEngine(
 
         fun binaryPath(nativeLibraryDir: String): File = File(nativeLibraryDir, "libstockfish.so")
     }
+}
+
+/**
+ * Varianten-Optionen, die eine UCI-Engine in ihrer `uci`-Antwort anbietet.
+ *
+ * `variantValues` sind die erlaubten Werte von `UCI_Variant` (leer, wenn die
+ * Engine die Option nicht anbietet). `supportsChess960Switch` sagt, ob es
+ * `UCI_Chess960` gibt – den Schalter für Rochade über Turmfelder und
+ * Shredder-FEN.
+ */
+internal data class VariantOptions(
+    val variantValues: List<String> = emptyList(),
+    val supportsChess960Switch: Boolean = false,
+) {
+    val supportsVariantCombo: Boolean get() = variantValues.isNotEmpty()
+}
+
+/** Liest die Varianten-Optionen aus den Zeilen der `uci`-Antwort. */
+internal fun parseVariantOptions(uciLines: List<String>): VariantOptions {
+    var variantValues = emptyList<String>()
+    var chess960 = false
+    for (line in uciLines) {
+        if (!line.startsWith("option name ")) continue
+        val rest = line.removePrefix("option name ")
+        val name = rest.substringBefore(" type ").trim()
+        when {
+            name.equals("UCI_Variant", ignoreCase = true) -> {
+                val type = rest.substringAfter(" type ", "")
+                    .substringBefore(" default ")
+                    .substringBefore(" var ")
+                    .trim()
+                if (type.equals("combo", ignoreCase = true)) {
+                    variantValues = rest.split(" var ")
+                        .drop(1)
+                        .map { it.trim() }
+                        .filter { it.isNotEmpty() }
+                }
+            }
+            name.equals("UCI_Chess960", ignoreCase = true) -> chess960 = true
+        }
+    }
+    return VariantOptions(variantValues = variantValues, supportsChess960Switch = chess960)
+}
+
+/**
+ * Die `setoption`-Befehle, mit denen eine Engine auf ein Regelwerk umschaltet.
+ *
+ * - `UCI_Variant`: bevorzugt der Wert, den die Engine selbst nennt. Für
+ *   Schach960 heißen die Werte je nach Version `chess960` oder `fischerandom`.
+ * - `UCI_Chess960`: schaltet bei Stockfish und Fairy-Stockfish auf Rochade über
+ *   die Turmfelder und Shredder-FEN um. Engines ohne `UCI_Variant` bekommen die
+ *   Option wie bisher, damit ältere Katalogeinträge weiter funktionieren.
+ */
+internal fun variantCommands(options: VariantOptions, variant: String): List<String> {
+    val chess960 = variant == "chess960"
+    val commands = mutableListOf<String>()
+    if (options.supportsVariantCombo) {
+        val wanted = if (chess960) listOf("chess960", "fischerandom") else listOf("chess", "standard")
+        // Schreibweise der Engine übernehmen: manche Engines schreiben den Wert groß.
+        val value = wanted.firstNotNullOfOrNull { candidate ->
+            options.variantValues.firstOrNull { it.equals(candidate, ignoreCase = true) }
+        }
+        if (value != null) commands += "setoption name UCI_Variant value $value"
+    }
+    if (options.supportsChess960Switch || (chess960 && !options.supportsVariantCombo)) {
+        commands += "setoption name UCI_Chess960 value $chess960"
+    }
+    return commands
 }

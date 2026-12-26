@@ -156,6 +156,8 @@ object Translations {
         "Alle löschen" to "Delete all",
         "Neu" to "New",
         "Fertig" to "Done",
+        "Übernehmen" to "Apply",
+        "Gespeichert." to "Saved.",
         "Prüfen" to "Check",
         "Teilen" to "Share",
         "Start" to "Start",
@@ -166,6 +168,7 @@ object Translations {
         "Neue Partie" to "New game",
         "Aufgeben" to "Resign",
         "Zug zurück" to "Undo",
+        "Umwandlung" to "Promotion",
         "Tipp" to "Hint",
         "Remis anbieten" to "Offer draw",
         "Bewertung" to "Evaluation",
@@ -269,6 +272,8 @@ object Translations {
         "Eigene Stellungen" to "Your positions",
         "Noch keine eigenen Stellungen." to "No saved positions yet.",
         "Neue Stellung" to "New position",
+        "Bearbeiten" to "Edit",
+        "Radierer" to "Eraser",
         "Stellung bearbeiten" to "Edit position",
         "Stellung bauen" to "Build position",
         "Name der Stellung" to "Position name",
@@ -280,6 +285,10 @@ object Translations {
         "Von einer Stellung spielen" to "Play from a position",
         "Seite am Zug" to "Side to move",
         "Rochaderechte" to "Castling rights",
+        "Rochade" to "Castling",
+        "lang" to "long",
+        "Zufall" to "Random",
+        "Engine-Duell" to "Engine duel",
         "Figuren" to "Pieces",
         "Leeren" to "Clear",
         "Gegen Engine" to "Against engine",
@@ -382,6 +391,8 @@ object Translations {
         "Wie lange eine Engine je Zug rechnen darf." to "How long an engine may think per move.",
         "Das Turnier wurde unterbrochen. Die gespielten Partien bleiben erhalten." to
             "The tournament was interrupted. Games already played are kept.",
+        "Das Duell kann von der Grundstellung, von einer eigenen gespeicherten Stellung oder als Schach960 laufen. Beide Engines werden auf das Regelwerk eingestellt." to
+            "The duel can start from the initial position, from your own saved position, or as Chess960. Both engines are set to the rule set.",
         "Gerade: %s gegen %s" to "Now: %s vs %s",
         "Live-Brett · Partie %s" to "Live board · game %s",
         "%s (Weiß) gegen %s (Schwarz)" to "%s (White) vs %s (Black)",
@@ -421,6 +432,8 @@ object Translations {
         "Import" to "Import",
         // Fehler und Hinweise aus der Partielogik
         "Die Könige stehen nebeneinander." to "The kings are next to each other.",
+        "Weiß hat keinen König." to "White has no king.",
+        "Schwarz hat keinen König." to "Black has no king.",
         "Die Seite, die nicht zieht, steht im Schach." to "The side not to move is in check.",
         "Bauer auf der Grund- oder letzten Reihe (%s)." to "Pawn on the first or last rank (%s).",
         "Rochaderecht ohne König." to "Castling right without a king.",
@@ -550,6 +563,8 @@ object Translations {
             "A classic engine with very clean code and an aggressive, tactical style. Version 2.01, because version 3 uses C++ threads that Android's standard library does not offer.",
         "Die eingebaute Notlösung: greift eine Figur, wenn sie sich lohnt, und sucht einen Zug tief. Für Anfänger und zum Testen." to
             "The built-in fallback: captures a piece when it pays off and searches one move deep. For beginners and for testing.",
+        "Spielt über eine OpenAI-kompatible Chat-API. Adresse, Modell und Schlüssel werden in der App hinterlegt." to
+            "Plays via an OpenAI-compatible chat API. Address, model and key are stored in the app.",
         "Das aktuelle Release vom 05.09.2026, rund 40 Elo stärker als 17.1. Natives Binary für arm64-v8a." to
             "The current release from 2026-09-05, about 40 Elo stronger than 17.1. Native binary for arm64-v8a.",
         "Neuronales Netz, das den wahrscheinlichsten menschlichen Zug vorhersagt statt zu rechnen. Auf Spielstärke 1500 konditioniert – ein ehrlicher Trainingspartner. Kleinstes Maia-3-Netz, rund 10 MB. Spielt nur Standard-Schach, keine Varianten." to

@@ -265,7 +265,7 @@ Working MVP, not on Google Play. Known limitations:
 - Maia 3 plays standard chess only (it is hidden automatically for Chess960)
 - The Stockfish 19 catalogue entry is disabled: Android 10+ does not allow
   starting downloaded binaries
-- Fairy-Stockfish's variant option (`UCI_Variant`) is not wired up yet
+- Only two rule sets are implemented: standard chess and Chess960. The catalogue descriptions mention more Fairy-Stockfish variants, but the app does not support them yet. Engines that offer `UCI_Variant` (such as Fairy-Stockfish) get the matching value during startup, so Chess960 works there as well
 - The UI source language is German; English comes from a translation layer, so a
   new string without a translation falls back to German
 

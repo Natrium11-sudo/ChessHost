@@ -30,6 +30,7 @@ import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Scaffold
 import org.example.chesshost.ui.i18n.Text
+import org.example.chesshost.ui.i18n.tr
 import androidx.compose.material3.TextButton
 import androidx.compose.material3.TopAppBar
 import androidx.compose.runtime.Composable
@@ -82,7 +83,7 @@ fun PositionEditorScreen(
                 title = { Text(if (state.savedId == null) "Stellung bauen" else "Stellung bearbeiten") },
                 navigationIcon = {
                     IconButton(onClick = onBack) {
-                        Icon(Icons.AutoMirrored.Rounded.ArrowBack, contentDescription = "Zurück")
+                        Icon(Icons.AutoMirrored.Rounded.ArrowBack, contentDescription = tr("Zurück"))
                     }
                 },
             )
@@ -289,7 +290,7 @@ private fun PiecePalette(
                 .clickable(onClick = onErase),
             contentAlignment = Alignment.Center,
         ) {
-            Icon(Icons.Rounded.Backspace, contentDescription = "Radierer")
+            Icon(Icons.Rounded.Backspace, contentDescription = tr("Radierer"))
         }
     }
 }

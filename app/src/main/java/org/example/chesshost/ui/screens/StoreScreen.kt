@@ -71,7 +71,7 @@ fun StoreScreen(
                 title = { Text("Engines") },
                 navigationIcon = {
                     IconButton(onClick = onBack) {
-                        Icon(Icons.AutoMirrored.Rounded.ArrowBack, contentDescription = "Zurück")
+                        Icon(Icons.AutoMirrored.Rounded.ArrowBack, contentDescription = tr("Zurück"))
                     }
                 },
             )

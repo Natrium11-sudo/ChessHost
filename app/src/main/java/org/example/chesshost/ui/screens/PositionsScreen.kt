@@ -24,6 +24,7 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Scaffold
 import org.example.chesshost.ui.i18n.Text
+import org.example.chesshost.ui.i18n.tr
 import androidx.compose.material3.TopAppBar
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
@@ -76,12 +77,12 @@ fun PositionsScreen(
                 title = { Text("Stellungen") },
                 navigationIcon = {
                     IconButton(onClick = onBack) {
-                        Icon(Icons.AutoMirrored.Rounded.ArrowBack, contentDescription = "Zurück")
+                        Icon(Icons.AutoMirrored.Rounded.ArrowBack, contentDescription = tr("Zurück"))
                     }
                 },
                 actions = {
                     IconButton(onClick = onNewPosition) {
-                        Icon(Icons.Rounded.Add, contentDescription = "Neue Stellung")
+                        Icon(Icons.Rounded.Add, contentDescription = tr("Neue Stellung"))
                     }
                 },
             )
@@ -155,10 +156,10 @@ private fun PositionCard(
                 )
             }
             IconButton(onClick = onEdit) {
-                Icon(Icons.Rounded.Edit, contentDescription = "Bearbeiten")
+                Icon(Icons.Rounded.Edit, contentDescription = tr("Bearbeiten"))
             }
             IconButton(onClick = onDelete) {
-                Icon(Icons.Rounded.Delete, contentDescription = "Löschen")
+                Icon(Icons.Rounded.Delete, contentDescription = tr("Löschen"))
             }
         }
         Text(

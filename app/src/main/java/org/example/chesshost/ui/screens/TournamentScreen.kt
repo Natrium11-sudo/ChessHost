@@ -84,7 +84,7 @@ fun TournamentScreen(
                 title = { Text(state.tournament?.name ?: "Turnier") },
                 navigationIcon = {
                     IconButton(onClick = onBack) {
-                        Icon(Icons.AutoMirrored.Rounded.ArrowBack, contentDescription = "Zurück")
+                        Icon(Icons.AutoMirrored.Rounded.ArrowBack, contentDescription = tr("Zurück"))
                     }
                 },
             )

@@ -60,7 +60,7 @@ fun HistoryScreen(
                 title = { Text("Partien") },
                 navigationIcon = {
                     IconButton(onClick = onBack) {
-                        Icon(Icons.AutoMirrored.Rounded.ArrowBack, contentDescription = "Zurück")
+                        Icon(Icons.AutoMirrored.Rounded.ArrowBack, contentDescription = tr("Zurück"))
                     }
                 },
                 actions = {
@@ -199,7 +199,7 @@ private fun GameCard(game: SavedGame, onClick: () -> Unit, onDelete: () -> Unit)
                 fontWeight = FontWeight.SemiBold,
             )
             IconButton(onClick = onDelete) {
-                Icon(Icons.Rounded.DeleteOutline, contentDescription = "Partie löschen")
+                Icon(Icons.Rounded.DeleteOutline, contentDescription = tr("Partie löschen"))
             }
         }
     }
